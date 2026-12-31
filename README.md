@@ -1,32 +1,65 @@
-# ITILMemoryGame
-ITIL MEMORY TRAINER
--------------------
-1. Extract the ZIP into a folder.
-2. Open ITIL_Memory_Game.html in Chrome, Edge or Firefox.
-3. Click Choose card file, then select itil_cards.csv from the same folder.
-4. Choose a topic, a study mode and a direction.
+# ITIL Memory Trainer
 
-Start with Management practices in Definition -> term flashcard mode.
-Try to remember the answer before revealing it.
-Mark each card Got it or Missed it. At the end, retry the missed cards.
-Use Multiple choice for exam-style recognition, or reverse the direction
-for practice recalling the purpose from the term.
+[![Play Online](https://img.shields.io/badge/Play_Online-167344?style=for-the-badge&logo=github)](https://f1ackmonkey.github.io/ITILMemoryGame/)
 
-ADDING CARDS
-Open itil_cards.csv in Excel or a text editor. Keep these column headers:
+Practice ITIL 4 terms and definitions with **74 cards across seven topics**. [Play in your browser](https://f1ackmonkey.github.io/ITILMemoryGame/) with the included deck loaded automatically, or download the game for offline study.
+
+## Play offline
+
+1. Download or clone the repository. If you downloaded a ZIP, extract it first.
+2. Open [ITIL_Memory_Game.html](ITIL_Memory_Game.html) from the project folder in Chrome, Edge, or Firefox.
+3. Click **Choose card file** and select [itil_cards.csv](itil_cards.csv) from the same folder.
+4. Try the default **Management practices** flashcards. Read the definition, recall the term, then select **Reveal answer**. Mark yourself **Got it** or **Missed it** to advance.
+
+When you open the HTML file directly, select the CSV each time you open or refresh the page. Over HTTP or HTTPS, the trainer tries to load `itil_cards.csv` from the same directory automatically. If the deck doesn't appear, use **Load card file**.
+
+## Study controls
+
+Choose one topic or **All topics** for a shuffled round. Use **Definition → term** to practice naming concepts or **Term → definition** to practice explaining them.
+
+| Mode | How to play | Keyboard shortcuts |
+| --- | --- | --- |
+| Flashcards | Reveal the answer and any memory cue, then grade yourself. | `Space` reveals the answer. `1` marks a miss and `2` marks a correct answer. |
+| Multiple choice | Pick from up to four answers, review the feedback, then select **Next card**. | Press the answer number (`1`–`4`), then `Enter` to advance. |
+
+If shortcuts stop working after you change a setting, click the question text to move focus out of the dropdown.
+
+At the end of a round, review your score and any missed cards. Choose **Retry missed cards** to practice just those cards or **New round** to reshuffle the full selection.
+
+**Progress resets** when you change the topic, mode, or direction, load a deck, or refresh the page. Scores are not saved between sessions.
+
+## Included topics
+
+| Topic | Cards |
+| --- | ---: |
+| Continual improvement model | 7 |
+| Core concepts | 17 |
+| Four dimensions | 5 |
+| Guiding principles | 7 |
+| Management practices | 15 |
+| Practice details | 14 |
+| Service value system & chain | 9 |
+
+The cards use paraphrased study material. They are not official exam questions or verbatim ITIL definitions.
+
+## Add cards or create a deck
+
+Edit `itil_cards.csv` in a spreadsheet or text editor, or create a separate file using this format.
+
+```csv
 category,term,definition,cue
+Management practices,Incident management,"Restore normal service quickly, minimizing disruption.",Restore service
+Management practices,Problem management,Identify and manage the causes of incidents,
+```
 
-Each row is one card. The first three columns are required; cue is optional.
-Add a new row or category whenever you like. Save as CSV UTF-8.
-Then click Load card file in the game and choose the updated CSV.
-The game does not need to be changed. Use a comma-separated CSV; if using
-a text editor, put quotation marks around any field containing commas.
+- Include a header and at least one card. Every card needs a `category`, `term`, and `definition`. Each term must be unique within its category.
+- The `cue` column is optional. If you include it, keep the trailing comma on rows with an empty cue, as in the second example.
+- Use the same number of fields on every row. Put double quotes around fields containing commas.
 
-The initial cards are paraphrased from your ITIL 4 study guide and recurring
-practice exam topics, not verbatim official exam questions or definitions.
-No internet connection, account, installation or server is needed.
-When opening the HTML directly, the browser requires manual file selection.
-If serving the directory over HTTP, the game attempts to load the CSV
-automatically. Progress lasts for the current session; changing settings or
-loading the CSV starts a fresh round.
+Save as **UTF-8 comma-separated CSV**, then click **Load card file** and select the saved file. New categories appear automatically in **Topic**.
 
+For multiple choice, include at least two distinct answers in the selected direction. The trainer looks for alternatives in the same topic first, then in other topics. If it finds none, it shows a flashcard.
+
+## License
+
+[MIT License](LICENSE)
