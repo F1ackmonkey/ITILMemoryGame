@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITIL Memory Trainer</title>
+<style>
+:root{color-scheme:light;--ink:#17282c;--muted:#607175;--green:#216e59;--green-light:#e5f4ed;--paper:#f3f5f0;--line:#d9e1d9;--red:#a14036;--red-light:#fbece7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+main{max-width:820px;margin:auto;padding:36px 24px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+h1{font-size:28px;letter-spacing:-.8px;line-height:1.15;margin:0}h2{margin:0;line-height:1.35;font-size:25px;letter-spacing:-.35px}
+small,.muted{color:var(--muted)}p{margin:.55rem 0}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--green);background:#eff8f3}button:disabled{cursor:default;opacity:.55}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6aab98;outline-offset:2px}
+.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:650}.primary:hover:not(:disabled){background:#195744;color:#fff}
+#fileButton{font-size:14px;white-space:nowrap}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 7px 22px #253f3010}
+.setup{display:grid;grid-template-columns:1.15fr 1fr 1.3fr;gap:12px;align-items:end}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:650;color:var(--muted);gap:6px}
+select{width:100%;min-width:0;font-size:15px}
+.file-status{margin:14px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.file-status.error{color:var(--red)}
+.start-screen{margin-top:20px;padding:36px 24px;text-align:center}
+.start-screen h2{font-size:24px}
+.stats{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 2px 8px;font-size:14px;color:var(--muted)}
+.stats strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats .number{font-weight:650}
+.bar{width:100%;height:7px;border-radius:9px;background:#dfe7df;overflow:hidden;margin-bottom:14px}.bar>div{height:100%;background:#438e73;border-radius:9px;transition:width .25s ease}
+#studyArea{margin-top:14px}
+.category{color:var(--green);font-size:13px;font-weight:650;margin-bottom:10px}
+.prompt{font-weight:600;font-size:23px;line-height:1.4;margin:10px 0 24px;overflow-wrap:anywhere}
+.prompt.short{font-size:30px}
+.answer{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.answer h3{font-size:18px;margin:0 0 6px}.answer p{font-size:18px;margin:0}
+.cue{font-size:14px!important;color:var(--muted);margin-top:12px!important}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btnrow button{flex:1}
+.miss{color:var(--red);border-color:#dfb4a9}.miss:hover:not(:disabled){background:var(--red-light);border-color:var(--red)}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;text-align:left;align-items:baseline;background:white;padding:13px 14px;font-size:16px;overflow-wrap:anywhere}.option .num{color:var(--muted);font-weight:650;font-size:13px;flex:0 0 18px}.option.correct{background:var(--green-light);border-color:#73b19b;color:#16533e}.option.incorrect{background:var(--red-light);border-color:#dc9e90;color:#8c372e}.option:disabled{opacity:1}
+.feedback{font-weight:650;margin-top:18px}.feedback.right{color:var(--green)}.feedback.wrong{color:var(--red)}
+.key-help{font-size:12px;color:var(--muted);margin:12px 0;text-align:center}
+.finish-score{font-size:46px;letter-spacing:-2px;font-weight:750;line-height:1.1;margin:12px 0;color:var(--green)}
+details{margin-top:20px}summary{cursor:pointer;font-weight:650;color:var(--green)}li{margin:9px 0}
+[hidden]{display:none!important}
+@media(max-width:620px){main{padding:24px 14px}header h1{font-size:23px}.setup{grid-template-columns:1fr}.card{padding:18px}.prompt{font-size:20px}.prompt.short{font-size:25px}.stats{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>ITIL Memory Trainer</h1><button id="fileButton" type="button">Load card file</button><input id="fileInput" type="file" accept=".csv,text/csv" hidden></header>
+<section class="card" aria-label="Study settings">
+<div class="setup">
+<label>Topic<select id="categorySelect" disabled><option>Load cards first</option></select></label>
+<label>Mode<select id="mode" disabled><option value="recall">Flashcards</option><option value="quiz">Multiple choice</option></select></label>
+<label>Direction<select id="direction" disabled><option value="definition">Definition → term</option><option value="term">Term → definition</option></select></label>
+</div>
+<div id="fileStatus" class="file-status" role="status">Choose the included itil_cards.csv to begin.</div>
+</section>
+<section id="emptyState" class="card start-screen">
+<h2>Ready to practice?</h2>
+<p>Load your CSV card bank, choose a topic and test your recall.</p>
+<button class="primary" id="emptyLoad" type="button">Choose card file</button>
+</section>
+<section id="studyArea" hidden aria-label="Practice round">
+<div class="stats">
+<span>Card <strong id="position">1 / 15</strong></span>
+<span>Correct <strong id="correctCount">0</strong> · Missed <strong id="missCount">0</strong></span>
+<span>Streak <strong id="streak">0</strong></span>
+</div>
+<div class="bar" role="progressbar" aria-label="Round completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+<section class="card" id="questionCard">
+<div class="category" id="cardCategory"></div>
+<div id="prompt" class="prompt"></div>
+<div id="recallArea" hidden>
+<button class="primary" id="revealButton" style="width:100%" type="button">Reveal answer</button>
+<div id="revealed" hidden>
+<div class="answer"><h3>Answer</h3><p id="answerText"></p><p class="cue" id="recallCue"></p></div>
+<div class="btnrow"><button class="miss" id="missButton" type="button">Missed it</button><button class="primary" id="gotButton" type="button">Got it</button></div>
+</div>
+</div>
+<div id="quizArea" hidden>
+<div id="options" class="options"></div>
+<div id="quizFeedback" hidden>
+<div id="feedbackText" class="feedback" role="status"></div>
+<p class="cue" id="quizCue"></p>
+<button class="primary" id="nextButton" style="width:100%;margin-top:16px" type="button">Next card</button>
+</div>
+</div>
+</section>
+<section class="card" id="finish" hidden>
+<h2>Round complete</h2><div class="finish-score" id="finishScore"></div><p id="finishSummary"></p>
+<div class="btnrow"><button id="redoAll" type="button">New round</button><button id="redoMissed" class="primary" type="button">Retry missed cards</button></div>
+<details id="missedDetails" hidden><summary>Review missed cards</summary><ul id="missedList"></ul></details>
+</section>
+<div id="keys" class="key-help"></div>
+</section>
+<details><summary>How to add cards</summary><p>Edit the CSV in Excel or a text editor. Keep the headers <b>category, term, definition, cue</b> (cue is optional). Add one row per card. Save as UTF-8 CSV, then reload the file using <b>Load card file</b>. New categories will appear automatically.</p><p class="muted">The card bank stays on your device. Changing settings or loading a bank starts a new round.</p></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const categorySelect=$('categorySelect'), mode=$('mode'), direction=$('direction');
+let bank=[], round=[], index=0, correct=0, misses=[], streak=0, revealed=false, answered=false, finished=false;
+let currentChoices=[];
+
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const rows=[]; let row=[], field='', quoted=false, closed=false;
+  function pushField(){row.push(field);field='';closed=false}
+  function pushRow(){pushField(); if(row.some(v=>v.trim()!==''))rows.push(row);row=[]}
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(quoted){
+      if(ch==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}
+      else field+=ch;
+    }else if(ch===',' ){pushField()}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;pushRow()}
+    else if(ch==='"'&&field===''&&!closed){quoted=true}
+    else if(closed&&/\s/.test(ch)){continue}
+    else if(closed||ch==='"'){throw Error('Unexpected quote or text after a quoted field. Check the CSV formatting.')}
+    else field+=ch;
+  }
+  if(quoted)throw Error('A quoted field was not closed.');
+  if(field!==''||row.length||closed)pushRow();
+  if(rows.length<2)throw Error('The CSV needs a header and at least one card.');
+  const headers=rows.shift().map(h=>h.trim().toLowerCase());
+  const cols=Object.fromEntries(headers.map((h,i)=>[h,i]));
+  for(const required of ['category','term','definition']) if(!(required in cols))throw Error('Missing column: '+required);
+  if(new Set(headers).size!==headers.length)throw Error('Duplicate column names.');
+  const seen=new Set();
+  return rows.map((r,i)=>{
+    if(r.length!==headers.length)throw Error('Card '+(i+1)+' has the wrong number of columns. Check for unquoted commas.');
+    const category=(r[cols.category]||'').trim(),term=(r[cols.term]||'').trim(),definition=(r[cols.definition]||'').trim(),cue=(r[cols.cue]||'').trim();
+    if(!category||!term||!definition)throw Error('Card '+(i+1)+' needs a category, term and definition.');
+    const key=category.toLowerCase()+'\u0000'+term.toLowerCase();
+    if(seen.has(key))throw Error('Duplicate term in category: '+term);
+    seen.add(key);
+    return {category,term,definition,cue};
+  });
+}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function loadBank(text,filename){
+  const parsed=parseCSV(text); bank=parsed;
+  const categories=[...new Set(bank.map(c=>c.category))];
+  categorySelect.replaceChildren(new Option('All topics ('+bank.length+')','-1'));
+  categories.forEach((cat,i)=>categorySelect.add(new Option(cat+' ('+bank.filter(c=>c.category===cat).length+')',String(i))));
+  categorySelect.value=categories.includes('Management practices')?String(categories.indexOf('Management practices')):'-1';
+  categorySelect.disabled=false;mode.disabled=false;direction.disabled=false;
+  $('fileStatus').textContent=filename+' · '+bank.length+' cards in '+categories.length+' topics';$('fileStatus').classList.remove('error');
+  $('emptyState').hidden=true;$('studyArea').hidden=false;startRound();
+}
+function getSelected(){
+  if(categorySelect.value==='-1')return bank;
+  const categories=[...new Set(bank.map(c=>c.category))];
+  return bank.filter(c=>c.category===categories[Number(categorySelect.value)]);
+}
+function startRound(items=getSelected()){
+  round=shuffle(items);index=0;correct=0;misses=[];streak=0;revealed=false;answered=false;finished=false;
+  $('finish').hidden=true;$('questionCard').hidden=false;
+  renderCard();
+}
+function syncStats(){
+  $('position').textContent=Math.min(index+1,round.length)+' / '+round.length;
+  $('correctCount').textContent=correct;$('missCount').textContent=misses.length;$('streak').textContent=streak;
+  const percent=Math.round((correct+misses.length)/round.length*100);
+  $('progress').style.width=percent+'%';$('progress').parentElement.setAttribute('aria-valuenow',String(percent));
+}
+function answerFor(c){return direction.value==='definition'?c.term:c.definition;}
+function promptFor(c){return direction.value==='definition'?c.definition:c.term;}
+function option(label,number,card){
+  const b=document.createElement('button');b.type='button';b.className='option';
+  const n=document.createElement('span');n.className='num';n.textContent=number+'.';
+  const t=document.createElement('span');t.textContent=label;b.append(n,t);
+  b.addEventListener('click',()=>choose(card,b));return b;
+}
+function renderCard(){
+  if(index>=round.length){finishRound();return}
+  revealed=false;answered=false;currentChoices=[];
+  const c=round[index];
+  $('cardCategory').textContent=c.category;
+  $('prompt').textContent=promptFor(c);
+  $('prompt').classList.toggle('short',direction.value==='term');
+  $('recallArea').hidden=mode.value!=='recall';$('quizArea').hidden=mode.value!=='quiz';
+  $('revealed').hidden=true;$('revealButton').hidden=false;$('quizFeedback').hidden=true;
+  $('answerText').textContent=answerFor(c);$('recallCue').textContent=c.cue?'Memory cue: '+c.cue:'';
+  if(mode.value==='quiz'){
+    const possibilities=[...shuffle(bank.filter(x=>x!==c&&x.category===c.category)),...shuffle(bank.filter(x=>x!==c&&x.category!==c.category))];
+    const seen=new Set([answerFor(c)]);const distractors=[];
+    for(const p of possibilities){const ans=answerFor(p);if(seen.has(ans))continue;seen.add(ans);distractors.push(p);if(distractors.length===3)break;}
+    if(!distractors.length){
+      $('quizArea').hidden=true;$('recallArea').hidden=false;
+    }else{
+      currentChoices=shuffle([c,...distractors]);$('options').replaceChildren(...currentChoices.map((x,i)=>option(answerFor(x),i+1,x)));
+    }
+  }
+  $('keys').textContent=$('quizArea').hidden?'Space: reveal · 1: missed it · 2: got it':'Number keys: choose · Enter: next card';
+  syncStats();
+}
+function reveal(){if(finished||revealed||$('recallArea').hidden)return;revealed=true;$('revealed').hidden=false;$('revealButton').hidden=true;$('gotButton').focus();}
+function record(ok){if(finished||answered)return false;answered=true;if(ok){correct++;streak++}else{misses.push(round[index]);streak=0}syncStats();return true}
+function grade(ok){if(!revealed||$('recallArea').hidden||!record(ok))return;index++;renderCard();if(!finished)$('revealButton').focus();}
+function choose(card,button){if($('quizArea').hidden||!record(card===round[index]))return;
+  [...$('options').children].forEach((b,i)=>{b.disabled=true;if(currentChoices[i]===round[index])b.classList.add('correct');else if(b===button)b.classList.add('incorrect')});
+  const ok=card===round[index],text=$('feedbackText');text.textContent=ok?'Correct!':'Not quite. Correct answer: '+answerFor(round[index]);text.className='feedback '+(ok?'right':'wrong');
+  $('quizCue').textContent=round[index].cue?'Memory cue: '+round[index].cue:'';
+  $('quizFeedback').hidden=false;$('nextButton').focus();
+}
+function next(){if(!answered||finished||$('quizArea').hidden)return;index++;renderCard();}
+function finishRound(){
+  finished=true;$('questionCard').hidden=true;$('finish').hidden=false;
+  $('finishScore').textContent=Math.round(correct/round.length*100)+'%';
+  $('finishSummary').textContent=correct+' of '+round.length+' cards recalled correctly. '+(misses.length?misses.length+' to review.':'You got every card!');
+  $('redoMissed').hidden=!misses.length;$('missedDetails').hidden=!misses.length;$('missedDetails').open=false;
+  $('missedList').replaceChildren(...misses.map(c=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=c.term+': ';li.append(b,document.createTextNode(c.definition));return li;}));
+  $('keys').textContent='';syncStats();(misses.length?$('redoMissed'):$('redoAll')).focus();
+}
+$('fileButton').onclick=$('emptyLoad').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{loadBank(await file.text(),file.name)}catch(err){$('fileStatus').textContent='Could not load file: '+err.message;$('fileStatus').classList.add('error')}finally{e.target.value=''}
+};
+for(const select of [categorySelect,mode,direction])select.onchange=()=>startRound();
+$('revealButton').onclick=reveal;$('gotButton').onclick=()=>grade(true);$('missButton').onclick=()=>grade(false);$('nextButton').onclick=next;
+$('redoAll').onclick=()=>startRound();$('redoMissed').onclick=()=>startRound([...misses]);
+document.addEventListener('keydown',e=>{
+  if(!bank.length||finished||e.altKey||e.ctrlKey||e.metaKey||e.repeat||['INPUT','SELECT','TEXTAREA','SUMMARY'].includes(document.activeElement.tagName))return;
+  if(!$('recallArea').hidden){
+    if(e.code==='Space'&&!revealed){e.preventDefault();reveal()}
+    else if(revealed&&['1','2'].includes(e.key)){e.preventDefault();grade(e.key==='2')}
+  }else if(!$('quizArea').hidden){
+    if(!answered&&['1','2','3','4'].includes(e.key)&&currentChoices[Number(e.key)-1]){e.preventDefault();$('options').children[Number(e.key)-1].click()}
+    else if(answered&&e.key==='Enter'){e.preventDefault();next()}
+  }
+});
+if(location.protocol==='http:'||location.protocol==='https:'){
+  fetch('itil_cards.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No automatic card file');return r.text()}).then(text=>{if(!bank.length)loadBank(text,'itil_cards.csv')}).catch(()=>{});
+}
+</script>
+</body>
+</html>

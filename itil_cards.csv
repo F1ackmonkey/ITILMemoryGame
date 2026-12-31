@@ -1,0 +1,75 @@
+﻿category,term,definition,cue
+Management practices,Service request management,"Fulfill agreed, routine user requests effectively, including requests for access, information, resources and user feedback, compliments or complaints.",Routine request → fulfill.
+Management practices,Service level management,"Agree business-oriented service performance targets with customers, then assess, monitor and manage actual service quality against those targets.","Agreed targets, surveys and service reviews."
+Management practices,Incident management,Reduce the negative effects of incidents by restoring normal service as quickly as possible.,Restore now; do not wait for root cause.
+Management practices,Problem management,Reduce the frequency and impact of incidents by identifying their actual or potential causes and managing workarounds and known errors.,Find causes; reduce recurrence.
+Management practices,Change enablement,"Increase successful service or product changes through risk assessment, authorization and management of the change schedule.","Assess risk, authorize, schedule."
+Management practices,Service desk,Capture demand for incident resolution and service requests and serve as the main communication point between users and the service provider.,User contact point.
+Management practices,Release management,Make new or changed services and features available for use.,Release = available to use.
+Management practices,Deployment management,"Move new or changed hardware, software, documentation, processes or other service components into live or other target environments.",Deployment = move components.
+Management practices,Service configuration management,"Make dependable, accurate information about services, supporting configuration items and their relationships available when needed.",Configuration info and relationships.
+Management practices,IT asset management,"Manage IT assets throughout their lifecycle to maximize value, control costs, manage risk and support decisions and compliance.",Asset lifecycle and value.
+Management practices,Monitoring and event management,Observe services and components systematically and record or report selected changes in their state.,Observe and detect events.
+Management practices,Relationship management,Build and maintain constructive relationships with stakeholders at strategic and tactical levels.,Manage stakeholder relationships.
+Management practices,Supplier management,"Manage suppliers and their performance so they support dependable, high-quality products and services.",Manage external supplier performance.
+Management practices,Information security management,"Protect the information an organization needs to conduct its business, including its confidentiality, integrity and availability.",Protect information.
+Management practices,Continual improvement,"Keep services, products and practices aligned with evolving business needs by continuously improving them.",Improve to meet changing needs.
+Practice details,Problem identification,"Detect actual or potential problems through incident patterns, trends, supplier information or other evidence.",Spot patterns before investigating causes.
+Practice details,Problem control,"Investigate identified problems, prioritize them and document useful workarounds and known errors.",Analyze and document.
+Practice details,Error control,"Manage known errors, assess possible permanent resolutions and monitor their continuing impact.",Manage already analyzed errors.
+Practice details,Known error,A problem that has been analyzed but has not yet been resolved.,"Analyzed, unresolved problem."
+Practice details,Workaround,An approach that reduces or removes the impact of an incident or problem when full resolution is unavailable.,Temporary way to reduce impact.
+Practice details,Standard change,"A low-risk, pre-authorized change carried out using established procedures.",Pre-authorized.
+Practice details,Normal change,"A change assessed, authorized and scheduled according to the relevant change model.",Use the normal assessment path.
+Practice details,Emergency change,A change that needs expedited assessment and authorization so it can be implemented as soon as practical.,"Urgent, not automatically unapproved."
+Practice details,Incident escalation,Use self-help where appropriate; more complex cases go to the relevant support team and may involve suppliers.,Escalate to appropriate expertise.
+Practice details,Incident communication,"Give users and stakeholders timely, useful updates while restoring service; use tools to collaborate and match symptoms.",Keep people informed.
+Practice details,Service review,Collect information on service issues and actual performance against agreed customer targets.,Service level management.
+Practice details,Event-based customer survey,Request customer feedback after a service interaction or event to help evaluate service quality.,Service level management.
+Practice details,Service level agreement (SLA),A documented agreement between provider and customer identifying the services and agreed performance levels.,Agreed service targets.
+Practice details,Continual improvement register (CIR),"A record for organizing previous, current and proposed improvement ideas or initiatives.",Register = list; model = method.
+Core concepts,Customer,Defines service requirements and is accountable for the outcomes of consuming the service.,Requirements and outcomes.
+Core concepts,User,Uses the service.,Uses it.
+Core concepts,Sponsor,Authorizes the budget for consuming the service.,Approves funding.
+Core concepts,Service,Enables value co-creation by helping customers achieve desired outcomes without requiring them to manage certain costs and risks themselves.,Desired outcomes without managing specific risks/costs.
+Core concepts,Service management,The specialized organizational capabilities that enable customer value through services.,Capabilities that enable value.
+Core concepts,Service offering,A description of one or more services designed for a particular group of consumers.,What is offered to a target group.
+Core concepts,Service relationship management,Joint work by provider and consumer that supports ongoing value co-creation.,Provider and consumer work together.
+Core concepts,Service provision,Activities a provider performs to make its services available and support their use.,Provider delivers.
+Core concepts,Service consumption,"Activities a consumer performs to use services, including managing the resources needed to use them.",Consumer uses.
+Core concepts,Utility,"The functionality of a service that meets a need, supports performance or removes constraints; fit for purpose.",What it does.
+Core concepts,Warranty,"Assurance that a service meets agreed requirements such as availability, capacity, continuity and security; fit for use.",How reliably it works.
+Core concepts,Output,A tangible or intangible deliverable produced by an activity.,What is produced.
+Core concepts,Outcome,"A result experienced by a stakeholder, enabled by one or more deliverables.",What is achieved.
+Core concepts,Value,"The perceived usefulness, importance and benefits of something to stakeholders.",Perceived benefit.
+Core concepts,Provider's risk responsibility,Manage certain detailed risks on the consumer's behalf while recognizing that services can also introduce risks.,Transfer or reduce risks; not eliminate all.
+Core concepts,Risk removed by a hosted service,The consumer may no longer need to manage the risk associated with failure of its own physical server hardware.,Offloaded hardware risk.
+Core concepts,Organization,"An individual or group with responsibilities, authority, functions and relationships to achieve its objectives.",Not necessarily a company or a provider.
+Guiding principles,Focus on value,"First identify who receives value, then establish what is valuable to them and link work to that value.","Who first, then what."
+Guiding principles,Start where you are,Assess the existing situation directly and reuse what already works rather than starting over unnecessarily.,Assess and reuse.
+Guiding principles,Progress iteratively with feedback,Divide work into manageable increments and use feedback to adjust and respond to changing needs.,"Small steps, rapid feedback."
+Guiding principles,Collaborate and promote visibility,"Involve the right people, share relevant information and make work and decisions visible.",Right people; visible work.
+Guiding principles,Think and work holistically,Consider the entire service and how organizational components and dependencies work together end to end.,"Whole system, not silos."
+Guiding principles,Keep it simple and practical,Use only the steps necessary to achieve useful outcomes; remove activities or measures that add no value.,Remove unnecessary steps.
+Guiding principles,Optimize and automate,Improve how work is done before automating; use technology only where it brings a clear benefit.,"Optimize first, automate second."
+Service value system & chain,Service value system (SVS),"Describes how the organization's components and activities work together to enable value creation. It includes the guiding principles, governance, value chain, practices and continual improvement.",Entire system.
+Service value system & chain,Service value chain,An operating model of interconnected activities used to respond to demand and create value through products and services.,Six activities.
+Service value system & chain,Value stream,"A specific combination of activities and steps for delivering a particular product, service or outcome.",Specific route through the chain.
+Service value system & chain,Plan,"Create shared understanding of the current state, vision and improvement direction for products and services.",Where we are and where we are going.
+Service value system & chain,Improve,"Continually enhance products, services, practices and all value chain activities.",Improve across the chain.
+Service value system & chain,Engage,"Understand stakeholder needs, communicate transparently and maintain constructive relationships.",Stakeholder interactions.
+Service value system & chain,Design and transition,"Ensure products and services satisfy stakeholder expectations for quality, cost and time to market.",Design to meet expectations.
+Service value system & chain,Obtain/build,Ensure the required service components are available when and where needed and meet agreed specifications.,Acquire or build components.
+Service value system & chain,Deliver and support,Provide and support services according to agreed specifications and stakeholder expectations.,Operate and support.
+Four dimensions,Organizations and people,"Roles, responsibilities, authority, structure, culture, skills and communication within the organization.","People, culture and authority."
+Four dimensions,Information and technology,"The information, knowledge and technologies needed to manage and deliver services.",Knowledge and systems.
+Four dimensions,Partners and suppliers,"Relationships, dependencies, contracts and cooperation with other organizations supporting services.",External relationships.
+Four dimensions,Value streams and processes,"Workflows, activities and how they are organized and coordinated to deliver value.",How the work flows.
+Four dimensions,Supplier strategy influences,"Corporate culture, strategic focus, resource constraints, expertise, cost, external conditions and demand patterns can shape sourcing choices.",Culture shapes strategy; contracts follow it.
+Continual improvement model,What is the vision?,Identify the organization's goals and the purpose of the proposed improvement.,Step 1 — vision.
+Continual improvement model,Where are we now?,Assess the current situation and establish a baseline.,Step 2 — baseline.
+Continual improvement model,Where do we want to be?,"Define the desired future state, targets and measures of success.",Step 3 — target.
+Continual improvement model,How do we get there?,Develop a practical plan for reaching the desired state.,Step 4 — plan.
+Continual improvement model,Take action,Implement the improvement plan.,Step 5 — implement.
+Continual improvement model,Did we get there?,Evaluate results against the targets and intended outcomes.,Step 6 — evaluate.
+Continual improvement model,How do we keep the momentum going?,Sustain the gains and embed continuing improvement.,Step 7 — sustain.
